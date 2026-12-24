@@ -1,7 +1,7 @@
 """Asks the real LLM the questions and measures the answers. Needs GEMINI_API_KEY."""
 
 import argparse
-import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -123,7 +123,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--limit", type=int, help="ask only this many questions")
-    parser.add_argument("--delay", type=float, default=4, help="seconds between questions")
+    parser.add_argument("--workers", type=int, default=4, help="questions asked at the same time")
     parser.add_argument("--save", default="answers", help="name of the file in evals/results")
     args = parser.parse_args()
 
@@ -132,17 +132,20 @@ def main() -> None:
     except LLMError as error:
         raise SystemExit(str(error)) from error
 
-    rows: list[dict[str, Any]] = []
+    questions = pick(load_questions(args.split), args.limit)
     with connect() as connection:
-        for question in pick(load_questions(args.split), args.limit):
-            hits = SEARCHES[SEARCH](connection, question.question, TOP_K)
-            try:
-                row = evaluate(question, hits, llm)
-            except LLMError as error:
-                row = {"id": question.id, "question": question.question, "error": str(error)}
-            rows.append(row)
-            print(question.id, row.get("error") or row["answer"], flush=True)
-            time.sleep(args.delay)
+        found = [SEARCHES[SEARCH](connection, q.question, TOP_K) for q in questions]
+
+    def run(question: Question, hits: list[Hit]) -> dict[str, Any]:
+        try:
+            row = evaluate(question, hits, llm)
+        except LLMError as error:
+            row = {"id": question.id, "question": question.question, "error": str(error)}
+        print(question.id, row.get("error") or row["answer"], flush=True)
+        return row
+
+    with ThreadPoolExecutor(args.workers) as pool:
+        rows = list(pool.map(run, questions, found))
 
     summary = summarize(rows)
     print()

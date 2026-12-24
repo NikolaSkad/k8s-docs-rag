@@ -40,7 +40,8 @@ class GeminiLLM:
             api_key=key,
             http_options=types.HttpOptions(
                 base_url=base_url,
-                timeout=30_000,  # milliseconds
+                # milliseconds. A call takes 1 to 5 seconds, but some hang, so give up early
+                timeout=12_000,
                 # waits and tries again on rate limits and server errors
                 retry_options=types.HttpRetryOptions(attempts=3),
             ),
