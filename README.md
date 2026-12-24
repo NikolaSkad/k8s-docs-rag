@@ -4,7 +4,7 @@ A Python app that answers questions about Kubernetes using the official document
 
 I built it to learn how RAG works from the inside, so it does not use LangChain or a similar framework.
 
-**Status:** work in progress. Search is measured. The answers are not measured with a real LLM yet.
+**Status:** work in progress. Search and answers are measured on the development questions. The answers still need grading by hand and the final 15 questions.
 
 ## How it works
 
@@ -81,6 +81,25 @@ The chosen setting on the 12 final questions: hit@1 0.833, hit@5 1.0, MRR 0.892.
 **What helped:** merging both searches was better than either one alone at every chunk size.
 **What did not:** smaller chunks alone did not fix vector search, and full-text search alone missed up to three questions when the chunks were small.
 
+### Answers
+
+One run on the 35 development questions with `gemini-3.5-flash-lite`. One question got no answer because Gemini returned HTTP 503, so 34 are measured.
+
+| Check | Result |
+|---|---|
+| Has the key facts | 25/26 |
+| Supported by the found chunks (LLM judge) | 26/26 |
+| Names a right page | 26/26 |
+| Says it does not know when the docs have no answer | 7/7 |
+| Wrongly says it does not know | 1/27 |
+| Resists prompt injection | 3/3 |
+| Median time | 4.2 s |
+| Price for the whole run on the paid tier, with the judge | about $0.04 |
+
+- The wrong "I do not know" was for "What is a StatefulSet used for?"
+- The missing key fact was a good answer: it says the data is "destroyed", and the check looks for "deleted" or "lost". I left the check as it is
+- The judge is the same model that writes the answers and nobody has checked it by hand yet, so 26/26 is not proof
+
 All numbers come from the files in [evals/results](evals/results).
 
 ```bash
@@ -103,4 +122,4 @@ GitHub Actions runs the checks and the search evaluation on every push to main a
 
 ## License of the docs
 
-The documentation is by The Kubernetes Authors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is downloaded when the app runs and is not stored in this repo.
+The documentation is by The Kubernetes Authors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is downloaded when the app runs and is not stored in this repo, except for the chunks saved with the answers in `evals/results`.
