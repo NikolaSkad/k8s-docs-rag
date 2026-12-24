@@ -1,0 +1,46 @@
+name: Evaluate answers
+
+# uses the LLM key, so it only starts by hand
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Number of questions
+        type: number
+        default: 12
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      db:
+        image: pgvector/pgvector:1.0.0-pg18
+        env:
+          POSTGRES_USER: rag
+          POSTGRES_PASSWORD: rag
+          POSTGRES_DB: rag
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U rag"
+          --health-interval 3s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run python -m rag.ingest
+      - run: uv run python -m evals.run_answers --limit "$LIMIT"
+        env:
+          LIMIT: ${{ inputs.limit }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: answers
+          path: evals/results/answers.json
