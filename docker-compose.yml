@@ -1,0 +1,44 @@
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg18
+    environment:
+      # only for local use, the port is not open outside this computer
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag
+      POSTGRES_DB: rag
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # fills the database the first time and then stops
+  ingest:
+    build: .
+    image: k8s-docs-rag
+    command: python -m rag.ingest --if-empty
+    environment: &env
+      DATABASE_URL: postgresql://rag:rag@db:5432/rag
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: k8s-docs-rag
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment: *env
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      ingest:
+        condition: service_completed_successfully
+
+volumes:
+  db-data:
