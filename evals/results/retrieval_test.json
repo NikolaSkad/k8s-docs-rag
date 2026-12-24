@@ -1,0 +1,11 @@
+{
+  "created": "2026-12-24T01:58:21+00:00",
+  "split": "test",
+  "search": "hybrid",
+  "questions": 12,
+  "hit@1": 0.833,
+  "hit@5": 1.0,
+  "mrr": 0.892,
+  "ms_per_question": 20.3,
+  "missed": []
+}

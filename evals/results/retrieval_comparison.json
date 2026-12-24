@@ -1,0 +1,119 @@
+{
+  "created": "2026-12-24T01:55:35+00:00",
+  "rows": [
+    {
+      "max_tokens": 150,
+      "chunks": 2288,
+      "split": "dev",
+      "search": "vector",
+      "questions": 26,
+      "hit@1": 0.808,
+      "hit@5": 1.0,
+      "mrr": 0.873,
+      "ms_per_question": 17.5,
+      "missed": []
+    },
+    {
+      "max_tokens": 150,
+      "chunks": 2288,
+      "split": "dev",
+      "search": "text",
+      "questions": 26,
+      "hit@1": 0.808,
+      "hit@5": 0.885,
+      "mrr": 0.846,
+      "ms_per_question": 4.2,
+      "missed": [
+        "What is the default restartPolicy of a Pod?",
+        "What happens to the data in an emptyDir volume when the Pod is removed from the node?",
+        "Why does my container get killed when it uses too much RAM?"
+      ]
+    },
+    {
+      "max_tokens": 150,
+      "chunks": 2288,
+      "split": "dev",
+      "search": "hybrid",
+      "questions": 26,
+      "hit@1": 0.923,
+      "hit@5": 1.0,
+      "mrr": 0.962,
+      "ms_per_question": 25.0,
+      "missed": []
+    },
+    {
+      "max_tokens": 250,
+      "chunks": 1396,
+      "split": "dev",
+      "search": "vector",
+      "questions": 26,
+      "hit@1": 0.846,
+      "hit@5": 1.0,
+      "mrr": 0.905,
+      "ms_per_question": 13.9,
+      "missed": []
+    },
+    {
+      "max_tokens": 250,
+      "chunks": 1396,
+      "split": "dev",
+      "search": "text",
+      "questions": 26,
+      "hit@1": 0.885,
+      "hit@5": 0.962,
+      "mrr": 0.9,
+      "ms_per_question": 2.9,
+      "missed": [
+        "Why does my container get killed when it uses too much RAM?"
+      ]
+    },
+    {
+      "max_tokens": 250,
+      "chunks": 1396,
+      "split": "dev",
+      "search": "hybrid",
+      "questions": 26,
+      "hit@1": 0.962,
+      "hit@5": 1.0,
+      "mrr": 0.981,
+      "ms_per_question": 21.6,
+      "missed": []
+    },
+    {
+      "max_tokens": 400,
+      "chunks": 1027,
+      "split": "dev",
+      "search": "vector",
+      "questions": 26,
+      "hit@1": 0.769,
+      "hit@5": 1.0,
+      "mrr": 0.862,
+      "ms_per_question": 11.6,
+      "missed": []
+    },
+    {
+      "max_tokens": 400,
+      "chunks": 1027,
+      "split": "dev",
+      "search": "text",
+      "questions": 26,
+      "hit@1": 0.846,
+      "hit@5": 1.0,
+      "mrr": 0.917,
+      "ms_per_question": 4.3,
+      "missed": []
+    },
+    {
+      "max_tokens": 400,
+      "chunks": 1027,
+      "split": "dev",
+      "search": "hybrid",
+      "questions": 26,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "ms_per_question": 17.6,
+      "missed": []
+    }
+  ]
+}
