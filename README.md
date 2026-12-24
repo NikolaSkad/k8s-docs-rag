@@ -64,17 +64,17 @@ The dataset has 50 questions: 30 regular, 8 with different words than the docs, 
 
 Different settings on the 26 development questions:
 
-| Chunk size | Search | hit@1 | hit@5 | MRR |
-|---|---|---|---|---|
-| 150 | vector | 0.808 | 1.0 | 0.873 |
-| 150 | text | 0.808 | 0.885 | 0.846 |
-| 150 | hybrid | 0.923 | 1.0 | 0.962 |
-| 250 | vector | 0.846 | 1.0 | 0.905 |
-| 250 | text | 0.885 | 0.962 | 0.900 |
-| 250 | hybrid | 0.962 | 1.0 | 0.981 |
-| 400 | vector | 0.769 | 1.0 | 0.862 |
-| 400 | text | 0.846 | 1.0 | 0.917 |
-| **400** | **hybrid** | **1.0** | **1.0** | **1.0** |
+| Chunk size | Search     | hit@1   | hit@5   | MRR     |
+| ---------- | ---------- | ------- | ------- | ------- |
+| 150        | vector     | 0.808   | 1.0     | 0.873   |
+| 150        | text       | 0.808   | 0.885   | 0.846   |
+| 150        | hybrid     | 0.923   | 1.0     | 0.962   |
+| 250        | vector     | 0.846   | 1.0     | 0.905   |
+| 250        | text       | 0.885   | 0.962   | 0.900   |
+| 250        | hybrid     | 0.962   | 1.0     | 0.981   |
+| 400        | vector     | 0.769   | 1.0     | 0.862   |
+| 400        | text       | 0.846   | 1.0     | 0.917   |
+| **400**    | **hybrid** | **1.0** | **1.0** | **1.0** |
 
 The chosen setting on the 12 final questions: hit@1 0.833, hit@5 1.0, MRR 0.892.
 
